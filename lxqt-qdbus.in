@@ -96,9 +96,16 @@ elif  [ "$MODE" = "showdesktop" ]; then # show desktop
     fi
 
 elif [ "$MODE" = "dropdown-qterminal" ]; then
-    if [ -f /usr/share/applications/qterminal-drop.desktop ] || \
-       [ -f /usr/local/share/applications/qterminal-drop.desktop ]; then
-    $QDBUS org.lxqt.session /LXQtSession execDesktopFile qterminal-drop.desktop
+    found=false
+    for dir in ${XDG_DATA_DIRS//:/ }; do
+        if [ -f "$dir/applications/qterminal-drop.desktop" ]; then
+            found=true
+            break
+        fi
+    done
+
+    if $found; then
+        $QDBUS org.lxqt.session /LXQtSession execDesktopFile qterminal-drop.desktop
     else
         notify-send -i configure-shortcuts -a "LXQt Wayland Shortcut" "Qterminal dropdown not found"
         exit 1
