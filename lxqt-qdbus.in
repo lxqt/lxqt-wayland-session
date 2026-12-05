@@ -103,7 +103,6 @@ elif [ "$MODE" = "dropdown-qterminal" ]; then
         notify-send -i configure-shortcuts -a "LXQt Wayland Shortcut" "Qterminal dropdown not found"
         exit 1
     fi
-fi
 
 elif  [ "$MODE" = "restart" ]; then # restart <module>
     # check for dbus object
