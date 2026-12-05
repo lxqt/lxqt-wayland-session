@@ -24,7 +24,7 @@ binds {
     // See https://lxqt-project.org/wiki/Wayland-Session#global-shortcuts
     Mod+T hotkey-overlay-title="QTerminal" { spawn-sh "lxqt-qdbus run qterminal"; }
     Alt+F1 hotkey-overlay-title="Open menu" { spawn-sh "lxqt-qdbus openmenu"; }
-    F12 hotkey-overlay-title="Dropdown QTerminal" { spawn-sh "qterminal -d"; }
+    F12 hotkey-overlay-title="Dropdown QTerminal" { spawn-sh "lxqt-qdbus dropdown-qterminal"; }
     Alt+Space hotkey-overlay-title="lxqt-runner" { spawn "lxqt-runner"; }
     Mod+P hotkey-overlay-title="Filemanager" { spawn "pcmanfm-qt"; }
     Super+Alt+L hotkey-overlay-title="Exit Options" { spawn "lxqt-leave"; }
