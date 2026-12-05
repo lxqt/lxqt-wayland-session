@@ -12,6 +12,7 @@ Options:
   openmenu              Open Fancy Menu
   lxqt-clip             Show lxqt-clip
   showdesktop           Show desktop on stacking WMs
+  dropdown-qterminal    Open a dropdown QTerminal window
   restart [module]      Restart a lxqt-module
                         Main modules: desktop, panel, runner, notifications,
                         powermanagement, policykit-agent
@@ -42,7 +43,7 @@ if [[ -z "${QDBUS:-}" ]]; then
     exit 1
 fi
 
-valid=("run" "openmenu" "lxqt-clip" "showdesktop" "restart" "task" "volume")
+valid=("run" "openmenu" "lxqt-clip" "showdesktop" "dropdown-qterminal" "restart" "task" "volume")
 if [[ ! " ${valid[*]} " =~ " $1 " ]]; then
     echo "Invalid argument: $1"
     print_help
@@ -93,6 +94,16 @@ elif  [ "$MODE" = "showdesktop" ]; then # show desktop
     else
         $QDBUS org.kde.StatusNotifierWatcher $showdesktop/show_hide org.lxqt.global_key_shortcuts.client.activated
     fi
+
+elif [ "$MODE" = "dropdown-qterminal" ]; then
+    if [ -f /usr/share/applications/qterminal-drop.desktop ] || \
+       [ -f /usr/local/share/applications/qterminal-drop.desktop ]; then
+    $QDBUS org.lxqt.session /LXQtSession execDesktopFile qterminal-drop.desktop
+    else
+        notify-send -i configure-shortcuts -a "LXQt Wayland Shortcut" "Qterminal dropdown not found"
+        exit 1
+    fi
+fi
 
 elif  [ "$MODE" = "restart" ]; then # restart <module>
     # check for dbus object

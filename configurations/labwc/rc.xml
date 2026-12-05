@@ -277,7 +277,7 @@
     </keybind>
     <!-- For qterminal dropdown -->
     <keybind key="F12">
-      <action name="Execute" command="qterminal -d" />
+      <action name="Execute" command="lxqt-qdbus dropdown-qterminal" />
     </keybind>
     <!-- Powerbuttons-->
     <keybind key="XF86PowerOff">
