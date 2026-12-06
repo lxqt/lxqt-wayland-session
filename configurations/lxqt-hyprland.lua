@@ -273,7 +273,7 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu))
 
-hl.bind("+ F12", hl.dsp.exec_cmd("qterminal -d"))
+hl.bind("+ F12", hl.dsp.exec_cmd("lxqt-qdbus dropdown-qterminal"))
 hl.bind("+ PRINT", hl.dsp.exec_cmd("lxqt-qdbus run screengrab"))
 hl.bind("+ XF86PowerOff", hl.dsp.exec_cmd("lxqt-leave"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("lxqt-leave --lockscreen"))
