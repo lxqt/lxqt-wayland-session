@@ -56,8 +56,21 @@ ARGUMENT=$2
 
 if [ "$MODE" = "run" ]; then
     for dir in ${XDG_DATA_DIRS//:/ }; do
-        DESKTOP_FILE=$(grep -l "^Exec=[a-zA-Z0-9_/]*\b$ARGUMENT\b" $dir/applications/*.desktop 2>/dev/null | head -n1)
-        [ -n "$DESKTOP_FILE" ] && break
+        # Find all files that contain the command and search for the one with the exact command.
+        FILES=$(grep -Pl "^Exec=[a-zA-Z0-9_/]*\b$ARGUMENT(?=$|\s)" $dir/applications/*.desktop 2>/dev/null)
+        if [ -n "$FILES" ]; then
+            EXACT_FILE=$(grep -l "^Exec=$ARGUMENT$" $FILES 2>/dev/null)
+            if [ -n "$EXACT_FILE" ]; then
+                DESKTOP_FILE=$EXACT_FILE
+                break;
+            elif [ ! -n "$DESKTOP_FILE" ]; then
+                DESKTOP_FILE=$FILES
+            fi
+        fi
+    done
+    # Choose the first desktop entry, if any.
+    for DESKTOP_FILE in $DESKTOP_FILE; do
+        break
     done
     # Checks
     if [ -n "$DESKTOP_FILE" ]; then
