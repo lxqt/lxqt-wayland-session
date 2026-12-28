@@ -8,11 +8,6 @@ project(lxqt-wayland-session)
 
 include(GNUInstallDirs)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-
 # Minimum Versions
 set(LXQT_MINIMUM_VERSION "2.5.0")
 
@@ -27,14 +22,8 @@ set(LXQT_WAYLAND_SESSION_MINOR_VERSION 5)
 set(LXQT_WAYLAND_SESSION_PATCH_VERSION 0)
 set(LXQT_WAYLAND_SESSION_VERSION ${LXQT_WAYLAND_SESSION_MAJOR_VERSION}.${LXQT_WAYLAND_SESSION_MINOR_VERSION}.${LXQT_WAYLAND_SESSION_PATCH_VERSION})
 
-include(LXQtPreventInSourceBuilds)
-include(LXQtCompilerSettings NO_POLICY_SCOPE)
-
 # Translations **********************************
 include(LXQtTranslate)
-
-# merged from lxqt-common
-include(LXQtConfigVars)
 
 # startlxqtwayland script
 set(PREDEF_XDG_DATA_DIRS "$XDG_DATA_HOME")
